@@ -1,0 +1,59 @@
+name: ai-line-oa-saas
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ailine-postgres
+    environment:
+      POSTGRES_DB: ai_line_oa_saas
+      POSTGRES_USER: lineoa
+      POSTGRES_PASSWORD: lineoa_local_only
+      POSTGRES_INITDB_ARGS: --locale=C.UTF-8 --encoding=UTF8
+    ports:
+      - "55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init/01-create-databases.sql:/docker-entrypoint-initdb.d/01-create-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lineoa -d ai_line_oa_saas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - lineoa
+
+  redis:
+    image: redis:7-alpine
+    container_name: ailine-redis
+    ports:
+      - "56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - lineoa
+
+  minio:
+    image: minio/minio:latest
+    container_name: ailine-minio
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: lineoa
+      MINIO_ROOT_PASSWORD: lineoa_local_only
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - lineoa
+
+networks:
+  lineoa:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  minio_data:

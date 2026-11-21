@@ -1,0 +1,53 @@
+# --- OS / editor -------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Secrets and local environment -------------------------------------------
+# Never commit environment files. Only the template is tracked.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+
+# --- PHP / Laravel ------------------------------------------------------------
+/backend/vendor/
+/backend/node_modules/
+/backend/public/build/
+/backend/public/hot
+/backend/public/storage
+/backend/.phpunit.result.cache
+/backend/bootstrap/cache/*.php
+/backend/storage/*.key
+/backend/storage/app/private/*
+/backend/storage/app/public/*
+/backend/storage/framework/cache/data/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+/backend/storage/logs/*
+
+# --- Node / Angular -----------------------------------------------------------
+/node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+npm-debug.log*
+yarn-error.log*
+
+# --- Third-party reference material ------------------------------------------
+# Local copies of templates used for reference only; not part of the product.
+/references/
+
+# --- Local runtime data -------------------------------------------------------
+/docker/data/
+*.sqlite
+*.sqlite3
+
+# --- Build / tool artefacts ---------------------------------------------------
+.php-cs-fixer.cache
+/storage/*.log
